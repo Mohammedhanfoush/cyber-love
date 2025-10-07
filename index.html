@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تحقق</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: linear-gradient(135deg,#f7f7f9,#e8f6ff); min-height:100vh; margin:0; display:flex; align-items:center; justify-content:center; }
+    .card { background:white; padding:28px; border-radius:12px; box-shadow:0 8px 30px rgba(20,30,50,0.08); width:320px; text-align:center; }
+    input[type="text"]{ width:100%; padding:12px 10px; font-size:16px; border-radius:8px; border:1px solid #d6dbe6; box-sizing:border-box; }
+    button{ margin-top:12px; padding:10px 14px; font-size:16px; border-radius:8px; border:none; cursor:pointer; background:#007bff; color:white; }
+    .err{ color:#c0392b; margin-top:10px; display:none; }
+    .hint{ font-size:12px; color:#6b7280; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h2 id="title">اكتب العبارة الصحيحة</h2>
+    <label for="secret" style="display:block; margin-bottom:8px;">اكتب هنا:</label>
+    <input id="secret" type="text" placeholder="...">
+    <button id="check">تحقق</button>
+    <div class="err" id="err">العبارة غير صحيحة. حاول مرة أخرى 😉</div>
+    <div class="hint">المطلوب: <b>حبيبة الأمن السيبراني</b></div>
+  </div>
+
+  <script>
+    (function(){
+      const INPUT = document.getElementById('secret');
+      const BTN = document.getElementById('check');
+      const ERR = document.getElementById('err');
+      const TARGET = "حبيبة الأمن السيبراني";
+      function checkAndGo(){
+        const val = INPUT.value.trim();
+        if (val === TARGET){
+          window.location.href = 'success.html';
+        } else {
+          ERR.style.display = 'block';
+          const card = document.querySelector('.card');
+          card.animate([
+            { transform: 'translateX(0px)' },
+            { transform: 'translateX(-8px)' },
+            { transform: 'translateX(8px)' },
+            { transform: 'translateX(0px)' }
+          ], { duration: 300 });
+        }
+      }
+      BTN.addEventListener('click', checkAndGo);
+      INPUT.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') checkAndGo();
+      });
+    })();
+  </script>
+</body>
+</html>
